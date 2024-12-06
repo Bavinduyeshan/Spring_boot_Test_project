@@ -33,17 +33,19 @@ public class PatientController {
                 .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).build()); // Return 404 if not found
     }
 
-    // Update an existing patient
     @PutMapping("/{id}")
     public ResponseEntity<Patient> updatePatient(@PathVariable Long id, @RequestBody Patient patient) {
-        // Check if patient exists, then update
+        System.out.println("Update request received for ID: " + id);
         if (patientRepository.existsById(id)) {
             patient.setId(id);
+            System.out.println("Patient found. Updating...");
             Patient updatedPatient = patientRepository.save(patient);
-            return ResponseEntity.ok(updatedPatient); // Return 200 OK with updated patient
+            return ResponseEntity.ok(updatedPatient);
         }
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).build(); // Return 404 if not found
+        System.out.println("Patient not found with ID: " + id);
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
     }
+
 
     // Delete a patient
     @DeleteMapping("/{id}")
